@@ -1,0 +1,135 @@
+﻿
+> client@0.0.0 lint
+> eslint .
+
+
+C:\rural_telemedicine_2026\client\client\src\components\AIAssistant.jsx
+   39:14  error  'micErr' is defined but never used  no-unused-vars
+  111:14  error  'error' is defined but never used   no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\components\VoiceButton.jsx
+  34:14  error  'err' is defined but never used  no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\components\VoiceTextField.jsx
+  48:14  error  'err' is defined but never used  no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\AdminDashboard.jsx
+  48:16  error  'err' is defined but never used  no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\Appointments.jsx
+   95:14  error  'micErr' is defined but never used  no-unused-vars
+  162:74  error  'e' is defined but never used       no-unused-vars
+  191:31  error  'err' is defined but never used     no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\DoctorDashboard.jsx
+  121:14  error  'err' is defined but never used     no-unused-vars
+  143:14  error  'err' is defined but never used     no-unused-vars
+  154:14  error  'err' is defined but never used     no-unused-vars
+  180:14  error  'err' is defined but never used     no-unused-vars
+  223:14  error  'micErr' is defined but never used  no-unused-vars
+  293:13  error  'e' is defined but never used       no-unused-vars
+  310:77  error  'e' is defined but never used       no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\GovernmentSchemes.jsx
+  5:10  error  'schemes' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\Home.jsx
+  67:78  error  'e' is defined but never used  no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\PatientDashboard.jsx
+   60:13  error  'e' is defined but never used       no-unused-vars
+  102:14  error  'err' is defined but never used     no-unused-vars
+  113:14  error  'err' is defined but never used     no-unused-vars
+  137:14  error  'err' is defined but never used     no-unused-vars
+  150:14  error  'err' is defined but never used     no-unused-vars
+  172:14  error  'micErr' is defined but never used  no-unused-vars
+  244:77  error  'e' is defined but never used       no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\VideoRoom.jsx
+   34:22  error    Error: Cannot access variable before it is declared
+
+`createPeer` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  32 |       // When a new user connects, we call them
+  33 |       socket.on('user-connected', userId => {
+> 34 |         const peer = createPeer(userId, socket.id, stream);
+     |                      ^^^^^^^^^^ `createPeer` accessed before it is declared
+  35 |         peersRef.current.push({
+  36 |           peerID: userId,
+  37 |           peer,
+
+  78 |   }, [roomId, userInfo, navigate]);
+  79 |
+> 80 |   function createPeer(userToSignal, callerID, stream) {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 81 |     const peer = new Peer({
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 |       initiator: true,
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 91 |     return peer;
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 92 |   }
+     | ^^^^ `createPeer` is declared here
+  93 |
+  94 |   function addPeer(incomingSignal, callerID, stream) {
+  95 |     const peer = new Peer({  react-hooks/immutability
+   44:22  error    Error: Cannot access variable before it is declared
+
+`addPeer` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  42 |       // When we receive a call
+  43 |       socket.on('offer', payload => {
+> 44 |         const peer = addPeer(payload.signal, payload.callerID, stream);
+     |                      ^^^^^^^ `addPeer` accessed before it is declared
+  45 |         peersRef.current.push({
+  46 |           peerID: payload.callerID,
+  47 |           peer,
+
+   92 |   }
+   93 |
+>  94 |   function addPeer(incomingSignal, callerID, stream) {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  95 |     const peer = new Peer({
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  96 |       initiator: false,
+      ΓÇª
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 106 |     return peer;
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 107 |   }
+      | ^^^^ `addPeer` is declared here
+  108 |
+  109 |   const sendMessage = (e) => {
+  110 |     e.preventDefault();                                                             react-hooks/immutability
+   66:9   error    Error: Cannot access variable before it is declared
+
+`scrollToBottom` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  64 |       socket.on('receive-message', msg => {
+  65 |         setMessages(prev => [...prev, msg]);
+> 66 |         scrollToBottom();
+     |         ^^^^^^^^^^^^^^ `scrollToBottom` accessed before it is declared
+  67 |       });
+  68 |
+  69 |     }).catch(err => {
+
+  118 |   };
+  119 |
+> 120 |   const scrollToBottom = () => {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 121 |     setTimeout(() => {
+      | ^^^^^^^^^^^^^^^^^^^^^^
+> 122 |       chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+      | ^^^^^^^^^^^^^^^^^^^^^^
+> 123 |     }, 100);
+      | ^^^^^^^^^^^^^^^^^^^^^^
+> 124 |   };
+      | ^^^^^ `scrollToBottom` is declared here
+  125 |   
+  126 |   const endCall = () => {
+  127 |     // Navigate away, which triggers unmount cleanup                                                                                                                                 react-hooks/immutability
+  230:6   warning  React Hook useEffect has a missing dependency: 'props.peer'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/exhaustive-deps
+
+Γ£û 28 problems (27 errors, 1 warning)
+

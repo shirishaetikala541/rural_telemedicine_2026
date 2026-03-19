@@ -1,0 +1,62 @@
+﻿
+> client@0.0.0 lint
+> eslint .
+
+
+C:\rural_telemedicine_2026\client\client\src\components\AIAssistant.jsx
+   39:14  error  '_micErr' is defined but never used  no-unused-vars
+  111:14  error  '_error' is defined but never used   no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\components\VoiceButton.jsx
+  34:14  error  '_err' is defined but never used  no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\components\VoiceTextField.jsx
+  48:14  error  '_err' is defined but never used  no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\AdminDashboard.jsx
+  48:16  error  '_err' is defined but never used  no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\Appointments.jsx
+   37:16  error  '_err' is defined but never used     no-unused-vars
+   38:68  error  'err' is not defined                 no-undef
+   62:14  error  '_err' is defined but never used     no-unused-vars
+   63:13  error  'err' is not defined                 no-undef
+   74:14  error  '_err' is defined but never used     no-unused-vars
+   75:13  error  'err' is not defined                 no-undef
+   95:14  error  '_micErr' is defined but never used  no-unused-vars
+  144:14  error  '_err' is defined but never used     no-unused-vars
+  145:43  error  'err' is not defined                 no-undef
+  162:74  error  'e' is defined but never used        no-unused-vars
+  191:31  error  'err' is defined but never used      no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\DoctorDashboard.jsx
+  121:14  error  '_err' is defined but never used     no-unused-vars
+  132:14  error  '_err' is defined but never used     no-unused-vars
+  133:13  error  'err' is not defined                 no-undef
+  143:14  error  '_err' is defined but never used     no-unused-vars
+  154:14  error  '_err' is defined but never used     no-unused-vars
+  180:14  error  '_err' is defined but never used     no-unused-vars
+  223:14  error  '_micErr' is defined but never used  no-unused-vars
+  293:13  error  '_e' is defined but never used       no-unused-vars
+  310:77  error  'e' is defined but never used        no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\Home.jsx
+  67:78  error  'e' is defined but never used  no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\PatientDashboard.jsx
+   60:13  error  '_e' is defined but never used       no-unused-vars
+  102:14  error  '_err' is defined but never used     no-unused-vars
+  113:14  error  '_err' is defined but never used     no-unused-vars
+  137:14  error  '_err' is defined but never used     no-unused-vars
+  150:14  error  '_err' is defined but never used     no-unused-vars
+  172:14  error  '_micErr' is defined but never used  no-unused-vars
+  244:77  error  'e' is defined but never used        no-unused-vars
+
+C:\rural_telemedicine_2026\client\client\src\pages\VideoRoom.jsx
+   56:3  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/exhaustive-deps')
+  227:3  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/exhaustive-deps')
+  232:6  warning  React Hook useEffect has a missing dependency: 'props.peer'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+Γ£û 36 problems (33 errors, 3 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+

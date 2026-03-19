@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Premium Healthcare Color Palette */
+  --primary: #0A66C2; /* Deeper, more trustworthy blue */
+  --primary-light: #4A90E2;
+  --primary-dark: #004182;
+  --secondary: #2CBA75; /* Vibrant, modern green for health/success */
+  --secondary-hover: #229A5F;
+  --accent: #FF6B6B; /* Soft but noticeable red/coral for alerts/actions */
+  --background: #F4F7FB; /* Softer, slightly cool grey-blue background */
+  --surface: #FFFFFF;
+  --text-main: #1A202C;
+  --text-muted: #718096;
+  --border: #E2E8F0;
+
+  /* Enhanced Glassmorphism settings */
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-shadow: 0 10px 40px -10px rgba(10, 102, 194, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--background);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Base styles */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--primary-light);
+}
+
+/* Beautiful dynamic modern background */
+.app-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #F9FBFF 0%, #E2EDF8 100%);
+}
+
+.app-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(90,200,250,0.1) 0%, rgba(255,255,255,0) 50%);
+  animation: rotate 20s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Background floating animation primitives */
+@keyframes float1 {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes float2 {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-30px, 50px) scale(0.9); }
+  66% { transform: translate(20px, -20px) scale(1.1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.animated-shape-1 {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(90, 200, 250, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  animation: float1 15s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.animated-shape-2 {
+  position: absolute;
+  top: auto;
+  bottom: -150px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(144, 202, 249, 0.25) 0%, rgba(144, 202, 249, 0) 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 0;
+  pointer-events: none;
+  animation: float2 14s ease-in-out infinite alternate;
+}
+
+/* Home Background Animations */
+.home-shape-1 {
+  position: absolute;
+  top: -100px;
+  left: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(144, 202, 249, 0.2) 0%, rgba(74, 144, 226, 0) 70%);
+  border-radius: 50%;
+  filter: blur(50px);
+  z-index: 0;
+  pointer-events: none;
+  animation: float1 18s ease-in-out infinite;
+}
+
+.home-shape-2 {
+  position: absolute;
+  bottom: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(10, 102, 194, 0.15) 0%, rgba(44, 186, 117, 0) 70%);
+  border-radius: 50%;
+  filter: blur(50px);
+  z-index: 0;
+  pointer-events: none;
+  animation: float2 22s ease-in-out infinite alternate;
+}
+
+/* Patient Dashboard Shapes */
+.patient-shape-1 {
+  position: absolute; top: -150px; left: -150px; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(74, 144, 226, 0.15) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(60px); z-index: 0; pointer-events: none;
+  animation: float1 25s ease-in-out infinite alternate;
+}
+.patient-shape-2 {
+  position: absolute; bottom: -200px; right: -100px; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(90, 200, 250, 0.15) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(60px); z-index: 0; pointer-events: none;
+  animation: float2 20s ease-in-out infinite alternate;
+}
+
+/* Doctor Dashboard Shapes */
+.doctor-shape-1 {
+  position: absolute; top: 10%; right: -200px; width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(44, 186, 117, 0.15) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(70px); z-index: 0; pointer-events: none;
+  animation: float1 22s ease-in-out infinite alternate-reverse;
+}
+.doctor-shape-2 {
+  position: absolute; bottom: -100px; left: -150px; width: 550px; height: 550px;
+  background: radial-gradient(circle, rgba(52, 199, 89, 0.1) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(50px); z-index: 0; pointer-events: none;
+  animation: float2 18s ease-in-out infinite alternate;
+}
+
+/* Admin Dashboard Shapes */
+.admin-shape-1 {
+  position: absolute; top: -200px; left: 20%; width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(175, 82, 222, 0.1) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(80px); z-index: 0; pointer-events: none;
+  animation: float2 30s ease-in-out infinite alternate;
+}
+.admin-shape-2 {
+  position: absolute; bottom: 0; right: -250px; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255, 45, 85, 0.08) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(60px); z-index: 0; pointer-events: none;
+  animation: float1 24s ease-in-out infinite alternate-reverse;
+}
+
+/* Appointments Shapes */
+.appt-shape-1 {
+  position: absolute; top: -100px; right: -100px; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(255, 149, 0, 0.12) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(50px); z-index: 0; pointer-events: none;
+  animation: float1 19s ease-in-out infinite alternate;
+}
+.appt-shape-2 {
+  position: absolute; bottom: -150px; left: -150px; width: 650px; height: 650px;
+  background: radial-gradient(circle, rgba(255, 204, 0, 0.1) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(60px); z-index: 0; pointer-events: none;
+  animation: float2 23s ease-in-out infinite alternate-reverse;
+}
+
+/* Video Room Shapes */
+.video-shape-1 {
+  position: absolute; top: 20%; left: -200px; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(90, 200, 250, 0.08) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(70px); z-index: 0; pointer-events: none;
+  animation: float2 28s ease-in-out infinite alternate;
+}
+.video-shape-2 {
+  position: absolute; bottom: -100px; right: 10%; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(74, 144, 226, 0.08) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(60px); z-index: 0; pointer-events: none;
+  animation: float1 20s ease-in-out infinite alternate-reverse;
+}
+
+/* --- TEXT ANIMATIONS --- */
+@keyframes textShine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animated-gradient-text {
+  background: linear-gradient(
+    to right,
+    var(--primary) 20%,
+    #5ac8fa 30%,
+    #af52de 70%,
+    var(--primary) 80%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: textShine 6s linear infinite;
+  display: inline-block;
+}
+
+/* Glass Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+  padding: 2.5rem;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 50px -15px rgba(10, 102, 194, 0.15);
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: 'Outfit', sans-serif;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  gap: 0.5rem;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(10, 102, 194, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(10, 102, 194, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-hover) 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(44, 186, 117, 0.25);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(44, 186, 117, 0.35);
+}
+
+/* Layout utilities */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stagger list items recursively (up to 10) */
+.stagger-1 { animation-delay: 0.1s; opacity: 0; }
+.stagger-2 { animation-delay: 0.2s; opacity: 0; }
+.stagger-3 { animation-delay: 0.3s; opacity: 0; }
+.stagger-4 { animation-delay: 0.4s; opacity: 0; }
+.stagger-5 { animation-delay: 0.5s; opacity: 0; }
+
+/* Auth Page Enhancements */
+@media (min-width: 900px) {
+  .patient-hero-bg {
+    display: block !important;
+  }
+  .doctor-hero-bg {
+    display: block !important;
+  }
+}
